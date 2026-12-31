@@ -1,0 +1,59 @@
+# Environment and credentials
+.env
+.env.*
+*.env
+*.env.*
+!/.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.session
+*.session-*
+*.session.*
+
+# Keep systemd templates, not local installations
+/deploy/systemd/*.service
+!/deploy/systemd/*@.service
+/deploy/systemd/*.service.d/
+
+# Runtime state, Tarantool and backups
+data/
+*.log
+*.log.*
+*.snap
+*.xlog
+*.vylog
+*.run
+*.inprogress
+*.db
+*.db-*
+*.sqlite*
+connections.json
+backups/
+*.bak
+*.dump
+
+# Rust and installed application
+/target/
+/iskrasaver
+/iskrasaver.exe
+/.cargo/
+/miniapp-server/
+/src/miniapp/
+/assets/miniapp/
+/assets/subscribe.gif
+/assets/banner/emoji/
+/dist/
+/tools/
+/downloads/
+
+# Local editors and operator files
+.idea/
+.vscode/
+.claude/
+AGENTS.md
+.DS_Store
+Thumbs.db
+*.swp
+*~

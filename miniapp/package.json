@@ -1,0 +1,50 @@
+{
+  "name": "iskra-saver-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "description": "Iskra Saver Telegram Mini App",
+  "scripts": {
+    "start": "serve out -l tcp://127.0.0.1:3000",
+    "test": "tsx --test tests/*.test.js",
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build && node scripts/compress.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint app components hooks lib types tests",
+    "test:ui": "playwright test",
+    "analyze": "ANALYZE=true next build --webpack"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@heroui/use-clipboard": "^2.1.9",
+    "@radix-ui/react-dialog": "^1.3.4",
+    "@tma.js/bridge": "^2.3.3",
+    "@tma.js/sdk": "^3.3.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "serve": "^14.2.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@next/bundle-analyzer": "16.5.2",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.2",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

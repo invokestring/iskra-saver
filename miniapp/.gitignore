@@ -1,0 +1,10 @@
+.next
+node_modules
+out
+.taste-skill
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+test-results
+playwright-report

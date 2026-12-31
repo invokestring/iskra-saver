@@ -1,0 +1,104 @@
+:root {
+  --press-inset: 0px;
+  --press-radius: var(--r-sm);
+  --press-pad: var(--s3);
+  --focus-offset: calc(-2 * var(--focus-width));
+  --press-ink: var(--text);
+}
+:where(button, a[href]) {
+  position: relative;
+}
+:where(button:enabled:not(.switch), a[href])::after {
+  content: '';
+  position: absolute;
+  inset: var(--press-inset);
+  border-radius: inherit;
+  corner-shape: inherit;
+  background: var(--press-ink);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-fade) ease;
+}
+:is(.primary, .danger, .filters [aria-pressed='true']) {
+  --press-ink: black;
+}
+@media (hover: hover) {
+  :where(button:enabled:not(.switch), a[href]):hover::after {
+    opacity: 0.06;
+  }
+  .switch:enabled:hover .thumb {
+    scale: 1.08;
+  }
+}
+:where(button:enabled:not(.switch), a[href]):active::after {
+  opacity: 0.12;
+  transition-duration: var(--motion-press);
+}
+.switch:enabled:active .thumb {
+  scale: 0.88;
+}
+:where(a, button:not(.row-body), input, textarea, select, [tabindex='0']):focus-visible,
+.row:has(> button.row-body:focus-visible),
+.search:focus-within {
+  outline: var(--focus-width) solid var(--action);
+  outline-offset: var(--focus-offset);
+}
+:is(.primary, .danger, .filters [aria-pressed='true']):focus-visible {
+  outline-color: var(--text);
+}
+.panel.list,
+.topics {
+  padding: 0;
+}
+.list .row {
+  position: relative;
+  padding-inline: var(--pad);
+}
+.list .row,
+.topic button,
+.item,
+.shortcut {
+  border-radius: 0;
+  corner-shape: squircle;
+}
+.list .row:first-child,
+.topic:first-child button {
+  border-start-start-radius: var(--r-lg);
+  border-start-end-radius: var(--r-lg);
+}
+.list .row:last-child,
+.topic:last-child button:not([aria-expanded='true']),
+.item:last-child,
+.recent .item,
+.shortcut:last-child {
+  border-end-start-radius: var(--row-end, var(--r-lg));
+  border-end-end-radius: var(--row-end, var(--r-lg));
+}
+.sheet-body .row:has(> button.row-body) {
+  position: relative;
+  margin-inline: calc(-1 * var(--press-pad));
+  padding-inline: var(--press-pad);
+  border-radius: var(--press-radius);
+  corner-shape: superellipse(1.5);
+}
+.sheet-body .row + .row:has(> button.row-body) {
+  box-shadow: none;
+}
+.sheet-body .row + .row:has(> button.row-body)::before {
+  content: '';
+  position: absolute;
+  inset: 0 var(--press-pad) auto;
+  height: 1px;
+  background: var(--line);
+}
+button.row-body {
+  outline: none;
+  position: static;
+  corner-shape: inherit;
+  border-radius: inherit;
+}
+.item,
+.shortcut,
+.topic button {
+  padding-inline: var(--pad);
+}

@@ -1,0 +1,126 @@
+:root {
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 28px;
+  --s8: 32px;
+  --s12: 48px;
+  --gutter: var(--s4);
+  --column: 640px;
+  --paired: 896px;
+  --pad: var(--s4);
+  --sheet-pad: var(--s6);
+  --gap: var(--s3);
+  --target: 44px;
+  --row: 56px;
+  --screen-top: var(--s7);
+  --viewport: min(100dvh, var(--tg-viewport-height, 100dvh), var(--visible-height, 100dvh));
+  --viewport-inset: calc(100dvh - var(--viewport));
+  --header-height: calc(var(--screen-top) + var(--s4) + var(--target));
+  --dock-inset: var(--s2);
+  --dock-button: 52px;
+  --dock-bottom: calc(var(--bottom) + var(--s6));
+  --dock-clearance: calc(var(--dock-bottom) + var(--dock-button) + 2 * var(--dock-inset) + var(--gap));
+  --focus-width: 2px;
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-full: 9999px;
+  --r-mark: var(--s1);
+  --r-tour: calc(var(--r-md) + var(--sheet-pad));
+  --top: calc(
+    max(env(safe-area-inset-top), var(--tg-viewport-safe-area-inset-top, 0px)) +
+      var(--tg-viewport-content-safe-area-inset-top, 0px)
+  );
+  --bottom: calc(
+    max(env(safe-area-inset-bottom), var(--tg-viewport-safe-area-inset-bottom, 0px)) +
+      var(--tg-viewport-content-safe-area-inset-bottom, 0px)
+  );
+  --safe-left: calc(
+    max(env(safe-area-inset-left), var(--tg-viewport-safe-area-inset-left, 0px)) +
+      var(--tg-viewport-content-safe-area-inset-left, 0px)
+  );
+  --safe-right: calc(
+    max(env(safe-area-inset-right), var(--tg-viewport-safe-area-inset-right, 0px)) +
+      var(--tg-viewport-content-safe-area-inset-right, 0px)
+  );
+  --safe-width: calc(100% - var(--safe-left) - var(--safe-right));
+  --content-width: calc(var(--safe-width) - 2 * var(--gutter));
+}
+@media (max-height: 480px) {
+  :root {
+    --screen-top: var(--s2);
+    --dock-bottom: calc(var(--bottom) + var(--s2));
+    --dock-button: var(--target);
+    --dock-inset: var(--s1);
+  }
+}
+@media (min-width: 375px) {
+  :root {
+    --gutter: var(--s5);
+  }
+}
+@media (min-width: 760px) {
+  :root {
+    --pad: var(--s5);
+    --gutter: var(--s6);
+  }
+}
+@media (max-width: 360px) {
+  :root {
+    --sheet-pad: var(--s4);
+  }
+}
+@supports (corner-shape: squircle) {
+  :root {
+    --r-xs: 14px;
+    --r-sm: 18px;
+    --r-md: 24px;
+    --r-lg: 40px;
+    --r-xl: 52px;
+  }
+  :where(
+    button,
+    input,
+    textarea,
+    select,
+    .skip-link,
+    .sheet-head h2,
+    .search,
+    .choices,
+    .preview,
+    .toast,
+    .bar,
+    .tip,
+    del,
+    ins,
+    .loading .section-head
+  ) {
+    corner-shape: superellipse(1.5);
+  }
+  :where(.panel, .activity, .sheet, .tour, .bubble, .topics, .artwork) {
+    corner-shape: squircle;
+  }
+  .selection {
+    corner-shape: inherit;
+  }
+  :where(.switch, .icon-btn, .profile, .connection, .dock button, .dots button, .filters button) {
+    corner-shape: round;
+  }
+}
+:where(button, .skip-link, .sheet-head h2) {
+  border-radius: var(--press-radius);
+}
+:where(.switch, .icon-btn, .profile, .connection, .dots button) {
+  border-radius: var(--r-full);
+}
+:where(.sheet, .dock, .tour) {
+  left: var(--safe-left);
+  right: var(--safe-right);
+  margin-inline: auto;
+}
